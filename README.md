@@ -1,46 +1,50 @@
-# Live Workshop: RESTful APIs in ASP.NET Core
+# Webshop REST API
 
-In diesem 3-stündigen Workshop entwickelst du eine praxisnahe REST API mit ASP.NET Core. Der Fokus liegt nicht nur auf der Funktionalität, sondern vor allem auf **gutem API-Design** nach modernen Standards.
+A sample RESTful Web API for a simple webshop domain, implemented with ASP.NET Core.
+The project demonstrates clean API design, proper use of HTTP semantics, and typical
+backend workflows such as cart handling and order processing.
 
----
-
-## Voraussetzungen
-
-Um aktiv am Workshop teilnehmen zu können, solltest du folgendes mitbringen:
-
-- **Visual Studio 2022** mit installiertem **ASP.NET & Webentwicklung**-Workload
-- Erfahrung mit **C#**
-- Einfache Kenntnisse über JSON
+The focus of this project is **API design and backend logic**, not frontend rendering.
 
 ---
 
-## Inhalte
+## Features
 
-### Einführung & Zielsetzung
-- Was macht eine gute REST API aus?
-- Überblick über moderne API-Design-Prinzipien
+### Domain Model
+- **Product**
+  - Name
+  - Price
+  - Stock quantity
+- **Cart**
+  - User reference
+  - Items currently in the cart
+- **Order**
+  - User reference
+  - Order date
+  - Total amount
+- **OrderItem**
+  - Product reference
+  - Quantity
+  - Purchase price at order time
 
-### Projektsetup & API-Grundstruktur
-- Erstellen eines ASP.NET Core Web API Projekts
-- Projektstruktur nach Best Practices: Controller, Services, Repositories
-- Konfiguration und Dependency Injection
+---
 
-### Entitäten & API-Design
-- Entitäten:
-  - `Product`: Name, Preis, Lagerbestand
-  - `Cart`: Benutzer, Produkte im Warenkorb
-  - `Order`: Benutzer, Datum, Gesamtsumme
-  - `OrderItem`: Produkt, Menge, Preis zum Kaufzeitpunkt
-- Ressourcenorientiertes URL-Design:
-  - `/products`
-  - `/carts/{id}/items`
-  - `/orders`
-  - `/orders/{id}/items`
-- Query- vs. Path-Parameter: Wann welches einsetzen?
+### REST API Design
+- Resource-oriented endpoints:
+  - `GET /products`
+  - `POST /carts/{cartId}/items`
+  - `POST /orders`
+  - `GET /orders/{orderId}/items`
+- Clear separation of:
+  - Path parameters (resource identification)
+  - Query parameters (filtering and pagination)
 
-### HTTP-Verben & Status Codes
-- Verwendung von `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
-- Bedeutung und Einsatz von:
+---
+
+### HTTP Methods & Status Codes
+- Proper usage of HTTP verbs:
+  - `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
+- Meaningful HTTP status codes:
   - `200 OK`
   - `201 Created`
   - `400 Bad Request`
@@ -49,27 +53,40 @@ Um aktiv am Workshop teilnehmen zu können, solltest du folgendes mitbringen:
   - `404 Not Found`
   - `500 Internal Server Error`
 
-### Order-Handling & Datenpersistenz
-- Bestellung aus dem Warenkorb erzeugen
-- `OrderItems` mit Preis und Menge zum Kaufzeitpunkt speichern
-- Lagerbestand aktualisieren
-- Gesamtsumme berechnen und abspeichern
+---
 
-### API-Dokumentation & Testing
-- API-Dokumentation mit OpenAPI (Swagger)
-- Testen der Endpunkte mit Postman
-- Fehlerfälle nachvollziehbar abbilden und testen
-
-### Abschluss & Q&A
-- Recap der wichtigsten Designentscheidungen
-- Weiterführende Tipps & Ressourcen
-- Fragen & Diskussion
+### Order Processing & Persistence
+- Create orders based on the current shopping cart
+- Persist order items with:
+  - Quantity
+  - Price at the time of purchase
+- Update product stock levels
+- Calculate and store order totals
 
 ---
 
-## Ziel
-
-Nach diesem Workshop kannst du strukturierte, saubere und erweiterbare REST APIs in ASP.NET Core entwickeln – mit Fokus auf gutes API-Design, klare Routenführung und sinnvollen Einsatz von HTTP-Konzepten.
+### API Documentation & Testing
+- OpenAPI / Swagger documentation
+- Manual endpoint testing using Postman or similar tools
+- Explicit handling and testing of error cases
 
 ---
+
+## Technology Stack
+- ASP.NET Core Web API
+- REST / HTTP
+- OpenAPI (Swagger)
+- Git-based workflow
+
+---
+
+## Purpose
+This project serves as a practical demonstration of RESTful API design and backend
+application structure and is intended as a reference or portfolio project.
+
+## Possible Extensions
+- Authentication and authorization
+- Pagination and filtering
+- Persistence using a relational database
+- Integration tests
 
