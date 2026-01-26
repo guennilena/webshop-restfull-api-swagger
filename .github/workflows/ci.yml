@@ -1,0 +1,57 @@
+name: CI (.NET)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build_test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Code aus dem Repo holen
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. .NET SDK installieren
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"   # ggf. anpassen
+
+      # 3. NuGet Cache (PUNKT 4)
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('src/WebshopApi/**/*.csproj', 'src/WebshopApi/**/*.props', 'src/WebshopApi/**/*.targets', 'src/WebshopApi/**/packages.lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      # 4. Abhängigkeiten wiederherstellen
+      - name: Restore
+        run: dotnet restore src/WebshopApi/WebshopApi.sln
+
+      # 5. Build
+      - name: Build
+        run: dotnet build src/WebshopApi/WebshopApi.sln -c Release --no-restore
+
+      # 6. Tests
+      - name: Test
+        run: dotnet test src/WebshopApi/WebshopApi.sln -c Release --no-build --verbosity normal
+
+      # 7. Publish (PUNKT 5)
+      - name: Publish
+        run: dotnet publish src/WebshopApi/WebshopApi.sln -c Release -o out
+
+      # 8. Artifact hochladen (PUNKT 5)
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: webshop-api
+          path: out

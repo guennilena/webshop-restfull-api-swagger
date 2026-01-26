@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "path": ".." },
+    { "path": "../src/WebshopApi" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true
+  }
+}
