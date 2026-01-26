@@ -1,8 +1,8 @@
 # Webshop REST API
 
-A sample RESTful Web API for a simple webshop domain, implemented with ASP.NET Core.
-The project demonstrates clean API design, proper use of HTTP semantics, and typical
-backend workflows such as cart handling and order processing.
+[![CI](https://github.com/guennilena/webshop-restfull-api-swagger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guennilena/webshop-restfull-api-swagger/actions/workflows/ci.yml)
+
+A sample RESTful Web API for a simple webshop domain, implemented with ASP.NET Core. The project demonstrates clean API design, proper use of HTTP semantics, and typical backend workflows such as cart handling and order processing.
 
 The focus of this project is **API design and backend logic**, not frontend rendering.
 
