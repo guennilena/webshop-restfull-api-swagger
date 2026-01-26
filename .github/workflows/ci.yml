@@ -24,7 +24,7 @@ jobs:
         with:
           dotnet-version: "8.0.x"   # ggf. anpassen
 
-      # 3. NuGet Cache (PUNKT 4)
+      # 3. NuGet Cache
       - name: Cache NuGet packages
         uses: actions/cache@v4
         with:
@@ -45,13 +45,36 @@ jobs:
       - name: Test
         run: dotnet test src/WebshopApi/WebshopApi.sln -c Release --no-build --verbosity normal
 
-      # 7. Publish (PUNKT 5)
+      # 7. Publish
       - name: Publish
         run: dotnet publish src/WebshopApi/WebshopApi.sln -c Release -o out
 
-      # 8. Artifact hochladen (PUNKT 5)
+      # 8. Artifact hochladen
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: webshop-api
           path: out
+
+  deploy_dummy:
+    name: Deploy (dummy)
+    runs-on: ubuntu-latest
+    needs: build_test
+
+    # Nur bei Push auf main, nicht bei Pull Requests
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    environment: dev
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: webshop-api
+          path: deploy_out
+
+      - name: Show what would be deployed
+        run: |
+          echo "Would deploy the following files:"
+          ls -la deploy_out | head -n 200
+
