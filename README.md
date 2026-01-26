@@ -88,6 +88,8 @@ This project uses GitHub Actions for CI and CD.
 - CD is implemented as a separate job
 - Deployments to the `dev` environment are protected by approval rules
 
+---
+
 ## Purpose
 This project serves as a practical demonstration of RESTful API design and backend
 application structure and is intended as a reference or portfolio project.
