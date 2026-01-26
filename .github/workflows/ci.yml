@@ -2,12 +2,15 @@ name: CI (.NET)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 permissions:
   contents: read
+
+env:
+  DEPLOY_ENV: dev
 
 jobs:
   build_test:
@@ -22,7 +25,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"   # ggf. anpassen
+          dotnet-version: "8.0.x" # ggf. anpassen
 
       # 3. NuGet Cache
       - name: Cache NuGet packages
@@ -63,8 +66,7 @@ jobs:
 
     # Nur bei Push auf main, nicht bei Pull Requests
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-
-    environment: dev
+    environment: ${{ vars.DEPLOY_ENV }}
 
     steps:
       - name: Download artifact
@@ -74,7 +76,9 @@ jobs:
           path: deploy_out
 
       - name: Show what would be deployed
+        shell: ppwsh
+        env:
+          DEPLOY_ENV: ${{ vars.DEPLOY_ENV }}
         run: |
-          echo "Would deploy the following files:"
-          ls -la deploy_out | head -n 200
-
+          Write-Host "Deploying to environment: $env:ENV_NAME"
+          Get-ChildItem -Recurse deploy_out | Select-Object -First 100
