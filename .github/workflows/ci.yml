@@ -76,7 +76,7 @@ jobs:
           path: deploy_out
 
       - name: Show what would be deployed
-        shell: ppwsh
+        shell: pwsh
         env:
           DEPLOY_ENV: ${{ vars.DEPLOY_ENV }}
         run: |
